@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Skill",
+        "hooks": [
+          { "type": "command", "command": "python3 ~/.claude/hooks/skill-usage-counter.py record", "async": true, "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

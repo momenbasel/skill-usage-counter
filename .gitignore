@@ -1,0 +1,8 @@
+# never publish usage data or local outputs
+*.json
+!examples/*.json
+skill-usage*.json
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
