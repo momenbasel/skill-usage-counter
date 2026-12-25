@@ -41,8 +41,15 @@ python3 ~/.claude/hooks/skill-usage-counter.py report
 ```bash
 python3 scripts/counter.py backfill          # seed from ~/.claude/projects
 python3 scripts/counter.py report --top 30   # ranked usage + never-used list
+python3 scripts/counter.py report --sort recent --top 10
 python3 scripts/counter.py export            # machine-readable usage json
 ```
+
+Backfill reads structured tool calls and preserves ISO timestamps in UTC. Missing or
+invalid timestamps use the import time. Reports show call counts, project counts
+and last-used dates. If no calls are found or a file cannot be read, backfill exits
+with status 1 and leaves existing counts in place. Each `--merge` adds every
+imported call again, so use it only with new transcripts.
 
 Environment overrides: `SKILL_USAGE_FILE`, `SKILL_USAGE_PROJECTS`,
 `SKILL_USAGE_SKILLS_DIR`, `SKILL_USAGE_SALT`.
